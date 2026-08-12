@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Semangat Ya! ✨💖</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Sacramento&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #ffafcc 0%, #a2d2ff 100%);
+            min-height: 100vh;
+            color: #4a4a4a;
+            overflow-x: hidden;
+            position: relative;
+            padding-bottom: 50px;
+        }
+
+        /* Animated Floating Emojis Background */
+        .emoji-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .emoji-item {
+            position: absolute;
+            bottom: -50px;
+            font-size: 24px;
+            animation: floatUp 8s infinite linear;
+            opacity: 0.7;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 0.8;
+            }
+            100% {
+                transform: translateY(-110vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Container & Glassmorphism Card */
+        .container {
+            max-width: 850px;
+            margin: 40px auto 20px auto;
+            padding: 40px 30px;
+            background: rgba(255, 255, 255, 0.75);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-radius: 24px;
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+            position: relative;
+            z-index: 10;
+            text-align: center;
+        }
+
+        /* Music Floating Card */
+        .music-player {
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 99%, #fecfef 100%);
+            padding: 15px 25px;
+            border-radius: 50px;
+            display: inline-flex;
+            align-items: center;
+            gap: 15px;
+            box-shadow: 0 10px 20px rgba(255, 154, 158, 0.3);
+            margin-bottom: 30px;
+            animation: pulse 2s infinite ease-in-out;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+        }
+
+        .music-info {
+            text-align: left;
+        }
+
+        .music-title {
+            font-weight: 600;
+            font-size: 0.95rem;
+            color: #ffffff;
+            text-shadow: 0 1px 2px rgba(0,0,0,0.1);
+        }
+
+        .music-artist {
+            font-size: 0.8rem;
+            color: #fff0f5;
+        }
+
+        .music-btn {
+            background: #ffffff;
+            color: #ff6b81;
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .music-btn:hover {
+            transform: scale(1.1);
+            background: #ffe6ea;
+        }
+
+        /* Header & Typography */
+        h1 {
+            font-family: 'Sacramento', cursive;
+            font-size: 3.8rem;
+            color: #ff4757;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.05);
+        }
+
+        .subtitle {
+            font-size: 1.1rem;
+            color: #2ed573;
+            font-weight: 600;
+            letter-spacing: 1px;
+            margin-bottom: 25px;
+            text-transform: uppercase;
+        }
+
+        .message-box {
+            background: rgba(255, 255, 255, 0.6);
+            border-left: 4px solid #70a1ff;
+            padding: 20px 25px;
+            border-radius: 12px;
+            text-align: left;
+            margin-bottom: 35px;
+            line-height: 1.8;
+            font-size: 1.05rem;
+            color: #333;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.02);
+        }
+
+        /* Gallery Section */
+        .gallery-title {
+            font-size: 1.4rem;
+            color: #5352ed;
+            font-weight: 600;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+            margin-top: 15px;
+        }
+
+        .photo-card {
+            background: #ffffff;
+            padding: 12px;
+            border-radius: 16px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.06);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+            border: 2px solid #f1f2f6;
+        }
+
+        .photo-card:hover {
+            transform: translateY(-8px) rotate(1deg);
+            box-shadow: 0 15px 30px rgba(255, 107, 129, 0.2);
+            border-color: #ff7888;
+        }
+
+        .photo-wrapper {
+            width: 100%;
+            height: 220px;
+            border-radius: 12px;
+            overflow: hidden;
+            position: relative;
+            background: #f8efba;
+        }
+
+        .photo-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .photo-card:hover .photo-wrapper img {
+            transform: scale(1.08);
+        }
+
+        .photo-caption {
+            margin-top: 10px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: #57606f;
+        }
+
+        /* Interactive Cheer Button */
+        .interactive-section {
+            margin-top: 40px;
+        }
+
+        .cheer-btn {
+            background: linear-gradient(135deg, #70a1ff 0%, #ff7888 100%);
+            color: white;
+            border: none;
+            padding: 15px 35px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-radius: 30px;
+            cursor: pointer;
+            box-shadow: 0 8px 20px rgba(112, 161, 255, 0.4);
+            transition: all 0.3s ease;
+        }
+
+        .cheer-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 12px 25px rgba(255, 120, 136, 0.5);
+        }
+
+        .cheer-btn:active {
+            transform: scale(0.98);
+        }
+
+        .secret-message {
+            margin-top: 20px;
+            font-size: 1.1rem;
+            color: #ff4757;
+            font-weight: 600;
+            display: none;
+            animation: fadeIn 0.8s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        footer {
+            margin-top: 30px;
+            font-size: 0.85rem;
+            color: #888;
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 600px) {
+            h1 { font-size: 2.8rem; }
+            .container { padding: 25px 18px; margin: 20px 15px; }
+            .gallery-grid { grid-template-columns: 1fr; }
+            .photo-wrapper { height: 260px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Dynamic Background Floating Emojis -->
+    <div class="emoji-bg" id="emojiBg"></div>
+
+    <div class="container">
+        <!-- Floating Music Player Bar -->
+        <div class="music-player">
+            <button class="music-btn" id="playBtn" onclick="toggleAudio()">▶</button>
+            <div class="music-info">
+                <div class="music-title">Cahaya</div>
+                <div class="music-artist">Tulus ✨</div>
+            </div>
+        </div>
+
+        <!-- Audio Tag (Embedded MP3) -->
+        <audio id="bgMusic" loop autoplay>
+            <source src="https://www.dropbox.com/scl/fi/zlaida3rgt9o6tmfhpxf6/Tulus-Cahaya.m4a?rlkey=eae6ciqgf4bfntmsesx12pylg&st=mkzdhu2h&raw=1" type="audio/mpeg">
+            Browser kamu tidak mendukung pemutar audio.
+        </audio>
+
+        <!-- Main Header -->
+        <h1>Semangat Terus Ya! 💖</h1>
+        <div class="subtitle">✨ A Special Message Just For You ✨</div>
+
+        <!-- Pesan Semangat / Letter -->
+        <div class="message-box">
+            <p>Haaiiii kamuuuu! 👋🌸</p>
+            <br>
+            <p>Cuma mau ingetin, gapapa kok sesekali buat nggak baik baik saja, luapin apa yang kamu rasain, jangan dipendam sendiri yaa. Aku tau kamu itu orangnya kuat, tapi jangan lupa juga buat jaga diri sendiri. Kamu itu berharga banget, jangan pernah lupa sama itu yaaa! 💖✨</p>
+            <br>
+            <p>Apapun yang kamu lakukan atau perjuangkan hari ini, kamu sudah bisa melewatinya dengan hebat! Jangan lupa istirahat yaaa, jangan kecapean, jaga kesehatan, dan senyum terus yaaaa....! 😊✨</p>
+            <br>
+            <p>Kayak lirik lagu <b>Tulus - Cahaya</b>, kamu itu selalu punya pijar yang indah. Selalu jadi penghangat buat orang lain yg didekatnya kamu. Jangan pernah ragu sama apa yang kamu punya ya! 💙🌸</p>
+        </div>
+
+        <!-- Galeri Foto Indah -->
+        <div class="gallery-section">
+            <div class="gallery-title">
+                <span>🌸</span>
+                <span>Sedikit "tangkapan" tentang kamu</span>
+                <span>✨</span>
+            </div>
+            
+            <div class="gallery-grid">
+                <!-- Foto 1 -->
+                <div class="photo-card">
+                    <div class="photo-wrapper">
+                        <!-- Parameter dl=0 diubah menjadi raw=1 agar foto langsung tampil -->
+                        <img src="https://www.dropbox.com/scl/fi/25hn28lo28wet0jlenkz6/WhatsApp-Image-2026-08-12-at-19.00.40-1.jpeg?rlkey=h6c364v0opsj5n7zfiz1fy6l7&st=kszpk8ix&raw=1" alt="Foto 1">
+                    </div>
+                    <div class="photo-caption">Senyum kamu yang paling manis ✨</div>
+                </div>
+
+                <!-- Foto 2 -->
+                <div class="photo-card">
+                    <div class="photo-wrapper">
+                        <img src="https://www.dropbox.com/scl/fi/gzhxmhvv173l8l3pl56vk/WhatsApp-Image-2026-08-12-at-19.00.40.jpeg?rlkey=dq9ico9zz54tz3gael9ljo8rz&st=px863o1z&raw=1" alt="Foto 2">
+                    </div>
+                    <div class="photo-caption">Selalu cantik setiap saat 💖</div>
+                </div>
+
+                <!-- Foto 3 -->
+                <div class="photo-card">
+                    <div class="photo-wrapper">
+                        <img src="https://www.dropbox.com/scl/fi/644142fewk25s4g4oejsz/WhatsApp-Image-2026-08-12-at-19.00.41.jpeg?rlkey=gh4lvh3mbwwmme4jeq1hgpdtl&st=3jv5asjy&raw=1" alt="Foto 3">
+                    </div>
+                    <div class="photo-caption">Senyummu membuat indah dunia 🌟</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Interaktif Button -->
+        <div class="interactive-section">
+            <button class="cheer-btn" onclick="showSecretMessage()">Klik Kalau Butuh Peluk / Semangat Ekstra! 🤗</button>
+            <div class="secret-message" id="secretMsg">
+                Kamu ngga sendiri! Aku bakal selalu ada di sini buat kamu! 💖✨🌸
+            </div>
+        </div>
+
+        <footer>
+            Dibuat dengan 💖 khusus untukmu.
+        </footer>
+    </div>
+
+    <script>
+        const audio = document.getElementById('bgMusic');
+        const playBtn = document.getElementById('playBtn');
+
+        function toggleAudio() {
+            if (audio.paused) {
+                audio.play();
+                playBtn.innerHTML = '❚❚';
+            } else {
+                audio.pause();
+                playBtn.innerHTML = '▶';
+            }
+        }
+
+        // Mencoba memutar audio saat halaman dimuat
+        window.addEventListener('DOMContentLoaded', () => {
+            audio.play().then(() => {
+                playBtn.innerHTML = '❚❚';
+            }).catch(() => {
+                // Jika diblokir oleh kebijakan browser, putar saat pengguna mengklik apa saja di halaman
+                document.body.addEventListener('click', function() {
+                    if (audio.paused) {
+                        audio.play();
+                        playBtn.innerHTML = '❚❚';
+                    }
+                }, { once: true });
+            });
+        });
+
+        // Generate Random Floating Background Emojis
+        const emojiList = ['💖', '💗', '💓', '❤️', '💕', '🌸', '🌺', '🌷', '✨', '⭐', '💫', '🌹'];
+        const emojiBg = document.getElementById('emojiBg');
+
+        function createEmoji() {
+            const emoji = document.createElement('div');
+            emoji.classList.add('emoji-item');
+            emoji.innerText = emojiList[Math.floor(Math.random() * emojiList.length)];
+            
+            // Random horizontal positioning
+            emoji.style.left = Math.random() * 100 + 'vw';
+            
+            // Random size
+            const size = Math.random() * 20 + 18; // 18px to 38px
+            emoji.style.fontSize = size + 'px';
+            
+            // Random duration
+            const duration = Math.random() * 5 + 6; // 6s to 11s
+            emoji.style.animationDuration = duration + 's';
+
+            emojiBg.appendChild(emoji);
+
+            // Remove element after animation ends
+            setTimeout(() => {
+                emoji.remove();
+            }, duration * 1000);
+        }
+
+        // Generate initial floating emojis and continuously spawn them
+        for(let i = 0; i < 15; i++) {
+            setTimeout(createEmoji, i * 300);
+        }
+        setInterval(createEmoji, 450);
+
+        // Secret message trigger
+        function showSecretMessage() {
+            const msg = document.getElementById('secretMsg');
+            msg.style.display = 'block';
+            
+            // Create burst of extra emojis
+            for(let i = 0; i < 10; i++) {
+                setTimeout(createEmoji, i * 50);
+            }
+        }
+    </script>
+</body>
+</html>
